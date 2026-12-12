@@ -7,3 +7,5 @@
 - At the start of each session, read `TASKS.md` and the top of `HANDOFF.md`.
 - The team is mostly non-coders. Give run steps as copy-paste PowerShell commands.
 - Rules and timeline are in `COORDINATION.md`.
+
+- Frontend skills: see `.claude/SKILLS.md`. Search `.claude/skill-library/mengto` for specific effects before building them from scratch.
