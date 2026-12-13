@@ -5,21 +5,22 @@ interface Props {
   step: number
   reached: number
   onStep: (n: number) => void
+  onHome: () => void
   onOpenLimits: () => void
 }
 
 const STEPS = ['Lokasi & Tanggal', 'Pekerjaan & Tim', 'Jadwal Aman', 'Kartu WhatsApp']
 const SHORT = ['Lokasi', 'Pekerjaan', 'Jadwal', 'Kartu WA']
 
-export default function HeaderBar({ live, step, reached, onStep, onOpenLimits }: Props) {
+export default function HeaderBar({ live, step, reached, onStep, onHome, onOpenLimits }: Props) {
   const pill = live === null ? { t: 'Menghubungkan…', c: 'bg-line' } : live ? { t: 'Live Engine', c: 'bg-safe' } : { t: 'Preview Mock', c: 'bg-amber' }
   return (
     <header className="sticky top-0 z-[1100] border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 pt-3 sm:px-6">
-        <span className="flex items-center gap-2">
+        <button type="button" onClick={onHome} aria-label="Kembali ke Radar ISBB" className="flex min-h-10 items-center gap-2">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="11" r="5" fill="#F59E0B" /><path d="M2 20h20" stroke="#17140F" strokeWidth="2.5" strokeLinecap="round" /></svg>
           <span className="text-[17px] font-extrabold tracking-tight">JadwalTeduh</span>
-        </span>
+        </button>
         <span className="num flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-2" role="status">
           <span className={`h-1.5 w-1.5 rounded-full ${pill.c}`} aria-hidden />{pill.t}
         </span>

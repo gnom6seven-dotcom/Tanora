@@ -28,3 +28,11 @@ button:not(:disabled) { cursor: pointer; }
 .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-muted; }
 .leaflet-container { font-family: var(--font-sans); background: #EAE5DC; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+/* Step 0 time dial: thin thermal track, ink thumb with amber core. */
+.radar-dial { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; }
+.radar-dial::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2D7882, #38B2AC 25%, #F59E0B 50%, #EF4444 62%, #F59E0B 80%, #38B2AC); }
+.radar-dial::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2D7882, #38B2AC 25%, #F59E0B 50%, #EF4444 62%, #F59E0B 80%, #38B2AC); }
+.radar-dial::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -9.5px; width: 22px; height: 22px; border-radius: 999px; background: #090B0E; border: 2px solid #fff; box-shadow: inset 0 0 0 4px #090B0E, inset 0 0 0 9px #F59E0B; cursor: grab; }
+.radar-dial::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: #F59E0B; border: 2px solid #fff; cursor: grab; }
+.compile-bar { width: 100%; transform-origin: left; animation: compile 1.5s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes compile { from { transform: scaleX(.04); } to { transform: scaleX(1); } }

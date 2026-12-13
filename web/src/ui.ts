@@ -21,5 +21,19 @@ export function dateBadge(iso: string) {
 export const dateLong = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-/** Heat severity colour for an estimated WBGT value (Permenaker heavy-work lines 27.5 / 29.0). */
-export const heatTone = (c: number) => (c < 27.5 ? '#059669' : c < 29 ? '#D97706' : '#DC2626')
+
+/** "Pembesian (Rebar Tying)" + heavy -> "Pembesian (Berat)": one plain effort word instead of the English gloss. */
+export const taskLabel = (name: string, i: Intensity | 'rest') =>
+  `${name.replace(/\s*\([^)]*\)\s*$/, '')}${i === 'rest' ? '' : ` (${EFFORT[i].label})`}`
+
+/** Merge consecutive hours that share a key into [from, to) ranges, so repeated rest hours read as one line. */
+export function mergeHours<T extends { hour: number }>(rows: T[], key: (r: T) => string) {
+  const out: { from: number; to: number; row: T }[] = []
+  for (const r of rows) {
+    const last = out[out.length - 1]
+    if (last && last.to === r.hour && key(last.row) === key(r)) last.to = r.hour + 1
+    else out.push({ from: r.hour, to: r.hour + 1, row: r })
+  }
+  return out
+}
+export const span = (a: number, b: number) => `${hh(a)}–${hh(b)}`

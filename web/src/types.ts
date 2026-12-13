@@ -142,4 +142,3 @@ export const WBGT_LABEL = 'Estimated Outdoor WBGT (Liljegren 2008 from Open-Mete
 export const DISCLAIMER =
   'Estimated Outdoor WBGT from Open-Meteo weather data (Liljegren 2008) — not a KAN-calibrated K3 measurement (Permenaker No. 5/2018 Pasal 62 ayat (1)).'
 
-export const hourLabel = (h: number) => `${String(h).padStart(2, '0')}:00–${String(h + 1).padStart(2, '0')}:00`
