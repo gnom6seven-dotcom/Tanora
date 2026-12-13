@@ -1,7 +1,16 @@
-// Offline fallback for the city search, so it still works with Wi-Fi off. Centre points, rounded.
+// Offline fallback for the place search, so it still works with Wi-Fi off. Centre points, rounded.
 export interface Place { name: string; region: string; lat: number; lon: number }
 
 export const CITIES: Place[] = [
+  // Corn centres first: these lead the quick picks.
+  { name: 'Grobogan', region: 'Jawa Tengah', lat: -7.03, lon: 110.92 },
+  { name: 'Tuban', region: 'Jawa Timur', lat: -6.8976, lon: 112.0649 },
+  { name: 'Lamongan', region: 'Jawa Timur', lat: -7.1167, lon: 112.4167 },
+  { name: 'Kediri', region: 'Jawa Timur', lat: -7.8167, lon: 112.0167 },
+  { name: 'Dompu', region: 'Nusa Tenggara Barat', lat: -8.5367, lon: 118.4633 },
+  { name: 'Gorontalo', region: 'Gorontalo', lat: 0.5435, lon: 123.0568 },
+  { name: 'Jeneponto', region: 'Sulawesi Selatan', lat: -5.6833, lon: 119.7333 },
+  { name: 'Lampung Timur', region: 'Lampung', lat: -5.1, lon: 105.6833 },
   { name: 'Jakarta Utara', region: 'DKI Jakarta', lat: -6.138, lon: 106.863 },
   { name: 'Jakarta Pusat', region: 'DKI Jakarta', lat: -6.186, lon: 106.834 },
   { name: 'Jakarta Selatan', region: 'DKI Jakarta', lat: -6.261, lon: 106.81 },

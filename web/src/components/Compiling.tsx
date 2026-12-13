@@ -1,43 +1,49 @@
 import { useEffect, useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
-import { dateLong } from '../ui'
+import { Check } from 'lucide-react'
+import { useI18n } from '../i18n'
 
-// Shown while POST /api/compile runs (App holds it for at least 1.5s). The checks tick on a timer: they narrate, not measure.
-export default function Compiling({ site, date, acclim }: { site: string; date: string; acclim: boolean }) {
-  const [done, setDone] = useState(0)
+const TICK = 380 // ms between the timed checks
+
+/** Step 3. The first checks tick on a timer (they narrate, not measure); the last one completes when the engine has answered. */
+export default function Compiling({ steps, finished, kicker, title }: { steps: [string, string][]; finished: boolean; kicker?: string; title?: string }) {
+  const { T } = useI18n()
+  const [timed, setTimed] = useState(0)
   useEffect(() => {
-    const ids = [420, 860, 1300].map((ms, i) => setTimeout(() => setDone(i + 1), ms))
+    const ids = steps.slice(0, -1).map((_, i) => setTimeout(() => setTimed(i + 1), (i + 1) * TICK))
     return () => ids.forEach(clearTimeout)
-  }, [])
-  const steps: [string, string][] = [
-    [`Mengambil data cuaca per jam — ${site} (${dateLong(date)})`, 'Open-Meteo'],
-    ['Menghitung Estimasi ISBB / WBGT luar ruang', 'Model fisika Liljegren 2008'],
-    ['Menyusun ulang tugas berat sesuai NAB Permenaker 5/2018', acclim ? 'Termasuk jalur aklimatisasi pekerja baru' : 'Jeda teduh per jam'],
-  ]
+  }, [steps])
+  const done = finished ? steps.length : timed
+  const progress = finished ? 100 : Math.max(6, (timed / steps.length) * 100)
   return (
-    <section className="mx-auto flex min-h-[60vh] max-w-lg flex-col justify-center" role="status" aria-live="polite" data-enter>
-      <p className="eyebrow">Menyusun jadwal</p>
-      <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">Sebentar, jam kerja sedang dihitung ulang…</h1>
-      <div className="mt-6 h-1 overflow-hidden rounded-full bg-line" aria-hidden>
-        <div className="compile-bar h-full rounded-full bg-gradient-to-r from-shade via-amber to-heat" />
+    <div className="flex min-h-[calc(100dvh-150px)] items-center justify-center px-4 py-10" role="status" aria-live="polite">
+      <div className="rise surface w-full max-w-[560px]">
+        <div className="border-b border-line px-6 pb-5 pt-6 sm:px-8">
+          <p className="sec-no">{finished ? T.loadDone : kicker ?? T.loadKicker}</p>
+          <p className="mt-1 font-serif text-[28px] font-bold leading-[1.1] tracking-[-0.01em] sm:text-[32px]">{title ?? T.loadTitle}</p>
+          <div className="mt-5 flex items-center gap-3">
+            <div className="h-[6px] flex-1 overflow-hidden bg-line" aria-hidden>
+              <div className="h-full bg-forest transition-[width] duration-500 ease-out" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="num w-10 text-right text-[13px] font-bold">{Math.round(progress)}%</span>
+          </div>
+        </div>
+        <ol className="space-y-4 px-6 py-6 sm:px-8">
+          {steps.map(([t, sub], i) => {
+            const ok = done > i, now = done === i
+            return (
+              <li key={t} className={`flex gap-3.5 transition-opacity duration-300 ${ok || now ? 'opacity-100' : 'opacity-40'}`}>
+                <span className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center border transition-colors duration-300 ${ok ? 'border-forest bg-forest text-white' : now ? 'border-ink' : 'border-line'}`}>
+                  {ok ? <Check className="tick-in h-3.5 w-3.5" aria-hidden /> : now ? <span className="h-2 w-2 animate-pulse bg-ink" aria-hidden /> : <span className="num text-[10.5px] text-muted">{i + 1}</span>}
+                </span>
+                <span className="min-w-0">
+                  <span className={`block text-[14.5px] leading-snug ${now ? 'font-bold' : 'font-semibold'}`}>{t}</span>
+                  <span className="block text-[12px] text-muted">{sub}</span>
+                </span>
+              </li>
+            )
+          })}
+        </ol>
       </div>
-      <ol className="mt-6 space-y-4">
-        {steps.map(([t, sub], i) => {
-          const ok = done > i
-          const now = done === i
-          return (
-            <li key={t} className={`flex gap-3 transition-opacity duration-300 ${ok || now ? 'opacity-100' : 'opacity-40'}`}>
-              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${ok ? 'bg-safe text-white' : 'border border-line bg-white text-muted'}`}>
-                {ok ? <Check className="h-3.5 w-3.5" aria-hidden /> : now ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <span className="num text-[11px] font-semibold">{i + 1}</span>}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[15px] font-semibold leading-snug">{t}</span>
-                <span className="mt-0.5 block text-xs text-muted">{sub}</span>
-              </span>
-            </li>
-          )
-        })}
-      </ol>
-    </section>
+    </div>
   )
 }

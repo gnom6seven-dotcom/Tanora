@@ -3,36 +3,86 @@
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Consolas, monospace;
-  --color-paper: #F4F1EB;
-  --color-surface: #FFFFFF;
-  --color-ink: #17140F;
-  --color-ink-2: #3B362E;
-  --color-muted: #6E665A;
-  --color-line: #E4DED3;
-  --color-heat: #C2410C;
-  --color-amber: #F59E0B;
-  --color-breach: #B42318;
-  --color-safe: #047857;
-  --color-shade: #0369A1;
+  --font-serif: "Iowan Old Style", "Charter", "Georgia", "Times New Roman", serif;
+  --color-paper: #F5F3EE;
+  --color-forest: #166534;
+  --color-harvest: #D97706;
+  --color-ink: #111315;
+  --color-muted: #575B60;
+  --color-panel: #FAF9F5;
+  --color-line: #D8D5CE;
+  --color-safe: #15803D;
+  --color-finish: #B45309;
+  --color-now: #B91C1C;
+  --color-sell: #334155;
 }
 
-html { -webkit-text-size-adjust: 100%; }
-body { @apply bg-paper text-ink antialiased font-sans; font-feature-settings: "ss01"; }
-.num { font-variant-numeric: tabular-nums; }
-:where(button, a, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--color-shade); outline-offset: 2px; }
+html, body, #root { height: 100%; }
+body { @apply bg-paper text-ink antialiased font-sans; -webkit-text-size-adjust: 100%; }
+@layer components {
+  .num { @apply font-mono; font-variant-numeric: tabular-nums; }
+  .kicker { @apply font-mono text-[10.5px] uppercase tracking-[.14em] text-muted; }
+  .field { @apply h-9 w-full border border-line bg-white px-2.5 font-mono text-sm focus:border-ink focus:outline-none; font-variant-numeric: tabular-nums; }
+  /* One button pair for the whole app: forest primary, ink-outline secondary. 44px tall everywhere. */
+  .btn-1, .btn-2, .act { @apply inline-flex min-h-11 items-center justify-center gap-2 border px-4 text-[14px] font-semibold whitespace-nowrap select-none disabled:opacity-40 disabled:pointer-events-none;
+    transition: transform .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+  .btn-1 { @apply border-forest bg-forest text-white; }
+  .btn-1:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgba(17,19,21,.18); }
+  .btn-2, .act { @apply border-ink bg-transparent text-ink; }
+  .btn-2:hover, .act:hover { @apply bg-ink text-paper; transform: translateY(-1px); }
+  .btn-1:active, .btn-2:active, .act:active { transform: translateY(0) scale(.98); box-shadow: none; }
+  /* One card: panel ground, hairline border, square corners like the landing frame. */
+  .card { @apply border border-line bg-panel; }
+  /* Segmented toggle (view, language, unit). */
+  .seg { @apply inline-flex border border-ink; }
+  .seg > button { @apply min-h-11 px-3 text-[12.5px] font-semibold transition-colors lg:min-h-9; }
+  .seg > button[aria-pressed='true'] { @apply bg-ink text-paper; }
+  .seg > button[aria-pressed='false']:hover { @apply bg-ink/5; }
+  /* One link look: amber underline that thickens on hover, as on the landing page. */
+  .link { @apply underline decoration-harvest decoration-2 underline-offset-4 transition-[text-decoration-thickness]; }
+  .link:hover, a:hover > .link, button:hover > .link { text-decoration-thickness: 3px; }
+}
+:where(a, button, input, select, [tabindex]):focus-visible { outline: 2px solid var(--color-harvest); outline-offset: 2px; }
 button:not(:disabled) { cursor: pointer; }
-.press { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.press:not(:disabled):hover { transform: translateY(-1px); }
-.press:not(:disabled):active { transform: translateY(0) scale(.98); }
-.card { @apply rounded-2xl border border-line bg-surface; box-shadow: 0 1px 0 rgb(23 20 15 / .03), 0 8px 24px -16px rgb(23 20 15 / .18); }
-.eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-muted; }
-.leaflet-container { font-family: var(--font-sans); background: #EAE5DC; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
-/* Step 0 time dial: thin thermal track, ink thumb with amber core. */
+/* Landing time dial: thin EMC track (dry teal -> trap crimson), ink thumb with amber core. */
 .radar-dial { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; }
-.radar-dial::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2D7882, #38B2AC 25%, #F59E0B 50%, #EF4444 62%, #F59E0B 80%, #38B2AC); }
-.radar-dial::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2D7882, #38B2AC 25%, #F59E0B 50%, #EF4444 62%, #F59E0B 80%, #38B2AC); }
+.radar-dial::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #38B2AC, #F59E0B, #EF4444, #F59E0B, #38B2AC, #F59E0B, #EF4444); }
+.radar-dial::-moz-range-track { height: 3px; background: linear-gradient(90deg, #38B2AC, #F59E0B, #EF4444, #F59E0B, #38B2AC, #F59E0B, #EF4444); }
 .radar-dial::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -9.5px; width: 22px; height: 22px; border-radius: 999px; background: #090B0E; border: 2px solid #fff; box-shadow: inset 0 0 0 4px #090B0E, inset 0 0 0 9px #F59E0B; cursor: grab; }
 .radar-dial::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: #F59E0B; border: 2px solid #fff; cursor: grab; }
-.compile-bar { width: 100%; transform-origin: left; animation: compile 1.5s cubic-bezier(.4,0,.2,1) forwards; }
+/* Staggered entrance for landing copy and step screens. */
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.compile-bar { width: 100%; transform-origin: left; animation: compile 1.6s cubic-bezier(.4,0,.2,1) forwards; }
 @keyframes compile { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.leaflet-container { font-family: var(--font-sans); background: #E8E4DA; }
+/* Mobile setup drawer slides up from the bottom. */
+.sheet { animation: sheet .28s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
+/* Landing illustration: humidity waves drift slowly. */
+.land-waves { animation: waves 6s ease-in-out infinite alternate; }
+@keyframes waves { to { transform: translateX(-14px); } }
+.tweak { accent-color: #166534; height: 44px; }
+/* Layered surfaces: a raised panel on the paper ground, same square corners as the landing frame. */
+.surface { background: #FCFBF8; border: 1px solid var(--color-line); box-shadow: 0 1px 0 rgba(17,19,21,.04), 0 18px 40px -28px rgba(17,19,21,.35); }
+/* Tactile choice cards: lift on hover, press on click. */
+.pick { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease; }
+.pick:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 22px -16px rgba(17,19,21,.45); border-color: var(--color-ink); }
+.pick:not(:disabled):active { transform: translateY(0) scale(.985); }
+/* Section numbers in the step screens. */
+.sec-no { @apply font-mono text-[11px] font-bold tracking-[.14em] text-forest; }
+.tick-in { animation: tick .32s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes tick { from { opacity: 0; transform: scale(.6); } }
+/* Money bars grow once when the verdict appears. */
+.bar-grow { transform-origin: left; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+/* Help drawer: from the right on desktop, from the bottom on phones. */
+.drawer { animation: drawer-up .28s cubic-bezier(.2,.7,.2,1) both; }
+@media (min-width: 768px) { .drawer { animation-name: drawer-in; } }
+@keyframes drawer-up { from { transform: translateY(32px); opacity: 0; } }
+@keyframes drawer-in { from { transform: translateX(40px); opacity: 0; } }
+.pop { animation: pop .16s ease-out both; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+/* Map zoom buttons at a 44px tap size. */
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 20px; }

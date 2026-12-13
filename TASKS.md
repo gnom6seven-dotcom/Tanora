@@ -5,8 +5,8 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner: `C` (Claude, `/web`), `
 ## Now
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 5 | Engine serves `/api/health`, `/api/presets`, `/api/compile` on :8000 per `SPEC.md` | G | doing | CORS must allow `http://localhost:5173` |
-| 7 | Answer: empty `recommended_deferral_slots` on the extreme day, intended? | G | todo | See HANDOFF |
+| 5 | Multi-crop DryGate backend, Grobogan and Tuban cache, co-op triage | G | done | 32 tests passed. See HANDOFF for the five-crop API. |
+| 7 | Document EMC and pricing assumptions | G | done | docs/ALGORITHM_JUSTIFICATION.md explains the project constants and limitations. |
 | 8 | Demo script + rehearsal | H | todo | |
 
 ## Later

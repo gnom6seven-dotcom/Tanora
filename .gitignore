@@ -9,3 +9,6 @@ venv/
 .DS_Store
 .claude/skills/
 .claude/skill-library/
+
+*.tsbuildinfo
+engine/tests/.pytest_cache/

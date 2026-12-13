@@ -1,11 +1,11 @@
 {
-  "name": "JadwalTeduh",
-  "short_name": "JadwalTeduh",
-  "description": "Re-sequence outdoor shifts around estimated WBGT and Permenaker No. 5/2018 limits.",
+  "name": "Tanora",
+  "short_name": "Tanora",
+  "description": "Post-harvest corn drying triage for Indonesian co-ops.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#0F172A",
+  "background_color": "#F7F6F2",
+  "theme_color": "#14171A",
   "lang": "id",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
