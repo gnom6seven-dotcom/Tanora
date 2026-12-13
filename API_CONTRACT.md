@@ -1,5 +1,7 @@
 # API Contract — v0 (DRAFT, not frozen)
 
+> **Superseded:** `SPEC.md` is now the frozen contract. Folders are `/web` (Claude) and `/engine`, `/data`, `/tests` (Codex).
+
 Both sides build against this file. Change it only with human approval, and bump the version.
 
 - Base URL (dev): `http://localhost:8000/api`

@@ -1,5 +1,7 @@
 # Coordination: how this team works
 
+> **Superseded:** `SPEC.md` is now the frozen contract. Folders are `/web` (Claude) and `/engine`, `/data`, `/tests` (Codex).
+
 **This window (Claude Code) is the cockpit.** The human gives ideas here. Claude turns them into tasks and a plan, then writes briefs for ChatGPT.
 
 | Who | Owns | Never touches |
