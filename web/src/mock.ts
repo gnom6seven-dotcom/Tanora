@@ -138,6 +138,12 @@ export function mockCompile(req: CompileRequest): CompileResponse {
     const left = need.get(t.id)!
     if (left > 0.01) unschedulable.push({ task_name: t.name, intensity: t.intensity, hours_short: r1(left) })
   }
+  const rest = (h: number): ScheduleBlock => ({ hour: h, task_id: null, task_name: 'Istirahat / Teduh (Jeda Panas)', intensity: 'rest', work_minutes: 0, rest_minutes: 60, est_wbgt_c: wbgtAt.get(h)!, max_allowed_work_pct: 0, is_breach: false, note: '' })
+  for (const w of weather) {
+    if (!used.has(w.hour)) optBlocks.push(rest(w.hour))
+    if (!baseBlocks.some((b) => b.hour === w.hour)) baseBlocks.push(rest(w.hour))
+  }
+  baseBlocks.sort((a, b) => a.hour - b.hour)
   optBlocks.sort((a, b) => a.hour - b.hour)
   const retained = r1(optBlocks.reduce((s, b) => s + b.work_minutes, 0) / 60)
   const restAdded = r1(optBlocks.reduce((s, b) => s + b.rest_minutes, 0) / 60)

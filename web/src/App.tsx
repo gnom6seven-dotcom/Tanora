@@ -29,14 +29,21 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [limitsOpen, setLimitsOpen] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const run = useCallback(async (req: CompileRequest, isLive: boolean) => {
     setLoading(true)
-    const { data, live: usedLive } = await compile(req, isLive)
-    setResult(data)
-    setLive(usedLive)
-    setDirty(false)
-    setLoading(false)
+    setError(null)
+    try {
+      const { data, live: usedLive } = await compile(req, isLive)
+      setResult(data)
+      setLive(usedLive)
+      setDirty(false)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
   const request = (o: Partial<CompileRequest> = {}): CompileRequest => ({
@@ -84,6 +91,11 @@ export default function App() {
           </div>
         ) : (
           <>
+            {error && (
+              <p className="rounded-md border border-breach bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">
+                <strong>Engine couldn't use these inputs:</strong> {error}. Check that tasks don't overlap and fit inside the shift.
+              </p>
+            )}
             {dirty && (
               <p className="rounded-md border border-amber/40 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
                 Inputs changed. Press <strong>Re-Sequence Shift</strong> to update the results.

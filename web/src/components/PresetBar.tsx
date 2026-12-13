@@ -17,6 +17,9 @@ interface Props {
   onSiteChange: (s: SiteInput) => void
 }
 
+// Pill text is fixed by the build brief, not the engine label.
+const PILL: Record<PresetId, string> = { demo_normal: 'Normal Hot Day', demo_extreme_2025: 'Extreme Heat Day — Oct 2025 Archive' }
+
 export default function PresetBar({ presets, active, site, meta, onPreset, onSiteChange }: Props) {
   const field = 'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm num'
   return (
@@ -39,7 +42,7 @@ export default function PresetBar({ presets, active, site, meta, onPreset, onSit
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden />
-              {p.label}
+              {PILL[p.id] ?? p.label}
             </button>
           )
         })}

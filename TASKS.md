@@ -6,8 +6,7 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner: `C` (Claude, `/web`), `
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
 | 5 | Engine serves `/api/health`, `/api/presets`, `/api/compile` on :8000 per `SPEC.md` | G | doing | CORS must allow `http://localhost:5173` |
-| 6 | Live test: web against the running engine, pill shows `Live Engine` | C+H | todo | Run both, then load both presets |
-| 7 | Check the engine's preset `label`s match the pills | G | todo | Web expects ids `demo_normal`, `demo_extreme_2025` |
+| 7 | Answer: empty `recommended_deferral_slots` on the extreme day, intended? | G | todo | See HANDOFF |
 | 8 | Demo script + rehearsal | H | todo | |
 
 ## Later
@@ -17,3 +16,4 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner: `C` (Claude, `/web`), `
 | 1 | Idea: JadwalTeduh | H | done | |
 | 2 | Freeze contract (`SPEC.md`) | H | done | |
 | 3 | `/web` built: 8 components, PWA manifest, mock fallback, `npm run build` clean | C | done | Checked at 375 px on both presets |
+| 6 | Live test web + engine, both presets | C | done | Error banner for 4xx; whole-hour tasks |

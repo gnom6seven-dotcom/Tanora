@@ -7,7 +7,7 @@ import { hourLabel } from '../types'
 // The exported node uses inline styles, system fonts and inline SVG only, so html-to-image never needs external resources.
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'
 const C = { navy: '#0F172A', ink: '#1E293B', amber: '#D97706', red: '#DC2626', teal: '#0F766E', sky: '#0284C7', muted: '#64748B', line: '#E2E8F0' }
-const KIND = { light: 'Ringan', moderate: 'Sedang', heavy: 'Berat' } as const
+const KIND = { light: 'Ringan', moderate: 'Sedang', heavy: 'Berat', rest: 'Istirahat' } as const
 
 function buildText(d: CompileResponse): string {
   const o = d.optimized_schedule

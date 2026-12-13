@@ -45,8 +45,8 @@ export default function ControlsPanel({ tasks, shiftStart, shiftEnd, acclim, loa
               {INTENSITIES.map((v) => <option key={v} value={v}>{v}</option>)}
             </select>
             <label className="col-span-2 flex items-center gap-1 text-xs text-slate-500 sm:col-span-2">
-              <input aria-label="Hours" type="number" min={0.5} max={9} step={0.5} className={`${input} w-16`} value={t.hours}
-                onChange={(e) => update(i, { hours: Math.max(0.5, Number(e.target.value) || 0.5) })} /> h
+              <input aria-label="Hours" type="number" min={1} max={9} step={1} className={`${input} w-16`} value={t.hours}
+                onChange={(e) => update(i, { hours: Math.max(1, Math.round(Number(e.target.value)) || 1) })} /> h
             </label>
             <label className="col-span-2 flex items-center gap-1 text-xs text-slate-500 sm:col-span-2">
               at

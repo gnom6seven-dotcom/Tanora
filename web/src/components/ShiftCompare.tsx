@@ -2,10 +2,10 @@ import { AlertOctagon, Coffee, HardHat } from 'lucide-react'
 import type { AcclimatizationTrack, CompileResponse, ScheduleBlock } from '../types'
 import { hourLabel } from '../types'
 
-const INTENSITY_DOT = { light: 'bg-safe', moderate: 'bg-shade', heavy: 'bg-amber' } as const
+const INTENSITY_DOT = { light: 'bg-safe', moderate: 'bg-shade', heavy: 'bg-amber', rest: 'bg-slate-300' } as const
 
 function Row({ hour, block, mode }: { hour: number; block?: ScheduleBlock; mode: 'base' | 'opt' }) {
-  if (!block) {
+  if (!block || (mode === 'base' && block.task_id === null)) {
     return (
       <li className="flex items-center gap-3 rounded-md border border-dashed border-slate-200 px-3 py-2 text-xs text-slate-400 num">
         <span className="w-24 shrink-0">{hourLabel(hour)}</span> —
@@ -33,7 +33,7 @@ function Row({ hour, block, mode }: { hour: number; block?: ScheduleBlock; mode:
           </span>
         )}
         <span className="text-[11px] text-slate-500 num">
-          {block.intensity} · max {block.max_allowed_work_pct}% work{mode === 'opt' && block.note ? ` · ${block.note}` : ''}
+          {block.task_id === null ? 'shade & hydration' : `${block.intensity} · max ${block.max_allowed_work_pct}% work`}{mode === 'opt' && block.note ? ` · ${block.note}` : ''}
         </span>
       </div>
     </li>

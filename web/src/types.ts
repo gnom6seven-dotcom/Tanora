@@ -58,9 +58,9 @@ export interface HourlyWeather {
 
 export interface ScheduleBlock {
   hour: number
-  task_id: string
+  task_id: string | null // null = rest-only hour
   task_name: string
-  intensity: Intensity
+  intensity: Intensity | 'rest'
   work_minutes: number
   rest_minutes: number
   est_wbgt_c: number
