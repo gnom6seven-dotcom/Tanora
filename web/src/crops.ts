@@ -105,7 +105,7 @@ export function mergeCrops(engine: Crop[] | null): Crop[] {
 }
 if (import.meta.env.DEV) {
   const m = mergeCrops([{ ...CROPS[0], category: undefined }])
-  console.assert(m.length === 16 && !m[0].pending && m[0].category === 'grain' && m[1].pending, 'mergeCrops keeps 16 and flags missing ones')
+  console.assert(m.length === CROPS.length && !m[0].pending && m[0].category === 'grain' && m[1].pending, 'mergeCrops keeps every crop and flags missing ones')
 }
 export const SHORT: Record<string, string> = {'corn': 'Corn', 'rice': 'Paddy', 'wheat': 'Wheat', 'barley': 'Barley', 'sorghum': 'Sorghum', 'oats': 'Oats', 'soybean': 'Soybean', 'peanut': 'Peanut', 'sunflower': 'Sunflower', 'canola': 'Canola', 'coffee': 'Coffee', 'cocoa': 'Cocoa', 'copra': 'Copra', 'black_pepper': 'Black Pepper', 'clove': 'Clove', 'chili': 'Red Chili'}
 export type Category = 'grain' | 'oilseed' | 'cash' | 'spice'

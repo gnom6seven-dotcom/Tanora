@@ -1,6 +1,7 @@
 // Step 2 defaults. Prefers the engine's POST /api/estimate-defaults; until it exists, applies the same rule here
 // (HANDOFF.md 2026-12-13 20:40). Prices stay in the engine's unit, Rp/kg; `currency` is only the display preference.
 import type { Crop } from './crops'
+import { pyRound } from './localEngine'
 
 export interface Range { min: number; max: number }
 export interface Estimate {
@@ -52,14 +53,16 @@ if (import.meta.env.DEV) {
 /** Last 7 days before the harvest date: archive for older windows, forecast API for the last few days. */
 async function recentWeek(lat: number, lon: number, start: string, signal: AbortSignal): Promise<Estimate['recent_7d']> {
   const from = isoShift(start, -7), to = isoShift(start, -1)
-  const old = Date.parse(to) < Date.now() - 6 * 864e5
+  const local = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)
+  const old = to <= isoShift(local, -6) // engine/weather.py recent_week: archive once the last day is 6+ days old
   const base = old ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast'
   const res = await fetch(`${base}?latitude=${lat}&longitude=${lon}&start_date=${from}&end_date=${to}&daily=precipitation_sum,relative_humidity_2m_mean&timezone=auto`, { signal })
   const d = (await res.json()).daily
   const rain: number[] = (d?.precipitation_sum ?? []).filter((x: number | null) => x != null)
   const rh: number[] = (d?.relative_humidity_2m_mean ?? []).filter((x: number | null) => x != null)
   if (!rain.length || !rh.length) throw new Error('no weather')
-  return { rain_mm: rain.reduce((a, b) => a + b, 0), avg_rh_pct: rh.reduce((a, b) => a + b, 0) / rh.length }
+  // Rounded to 1 decimal like the engine, so a borderline week gets the same wet/dry call.
+  return { rain_mm: pyRound(rain.reduce((a, b) => a + b, 0), 1), avg_rh_pct: pyRound(rh.reduce((a, b) => a + b, 0) / rh.length, 1) }
 }
 
 export const ESTIMATE_BUDGET_MS = 3500
@@ -67,7 +70,7 @@ export const ESTIMATE_BUDGET_MS = 3500
 /** Never hangs: engine, then Open-Meteo direct, all within one 3.5 s budget; past it, regional crop defaults. */
 export async function estimateDefaults(crop: Crop, lat: number, lon: number, start_date: string): Promise<Estimate> {
   const deadline = AbortSignal.timeout(ESTIMATE_BUDGET_MS)
-  try {
+  if (!import.meta.env.VITE_ENGINE) try {
     const res = await fetch(API + '/api/estimate-defaults', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crop_id: crop.crop_id, lat, lon, start_date }), signal: deadline })
     if (res.ok) return { ...(await res.json()), source: 'engine' }
   } catch { /* engine down or too slow: same rule here */ }

@@ -5,6 +5,12 @@ Newest entries go at the top of each section. Each entry has the time, what chan
 
 
 
+
+## 2026-12-13 (public site) — DONE by Claude. Codex: read this before changing engine/physics.py
+- The public GitHub Pages site has no server, so `web/src/localEngine.ts` is a line-for-line TypeScript port of `engine/physics.py`, `engine/weather.py` and the `/api/triage/batch` route. Local dev still calls the Python engine; only the Pages build sets `VITE_ENGINE=browser`.
+- `web/scripts/parity_cases.py` + `web/scripts/parity.mjs` run both engines on 468 cases (36 crops, real cached + synthetic weather) and compare every value: 0 mismatches, largest float difference 2e-15.
+- **The Pages workflow refuses to publish if they disagree.** So any change to the engine's maths, crops or verdict rules must be mirrored in `localEngine.ts` (and crop data in `web/src/crops.ts`) in the same push.
+
 ## 2026-12-13 (36 crops) — DONE by Claude (human's brief asked for /engine edits)
 - `engine/crops.py`: 36 crops, 9 per category. The 20 new ones (millet, rye, quinoa, sesame, mung_bean, chickpea, lentil, flaxseed, cashew, tea, tobacco, cassava, palm_kernel, vanilla, nutmeg, cardamom, turmeric, ginger, coriander, cinnamon) have Chung-Pfost A solved so EMC at 25 C / 65 % RH matches a typical literature value; B and C chosen by crop type; prices are rounded market estimates. **Codex: please check these against ASABE D245.6 / literature and real price sources.**
 - `engine/physics.py`: economics now also returns `sun_first_dryer_net_rp` (additive field), clamped to the dry-crop value. SUN_FIRST_DRYER_FINISH is no longer given when 72 h rain > 15 mm, mean RH >= 85 %, or day-1 rain > 5 mm (then DRYER_NOW, or SELL_WET_TODAY if selling wet pays more).

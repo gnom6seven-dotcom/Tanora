@@ -1,6 +1,7 @@
 // Tanora engine client. Shapes follow drygate_technical_specification.md §5.
 // normalize*() also accepts the older corn-only engine (hours_above_14pct, no crop meta).
 import { CROPS, mergeCrops, type Crop, type CropId } from './crops'
+import { runBatch } from './localEngine'
 
 export type Verdict = 'SUN_DRY_SAFE' | 'SUN_FIRST_DRYER_FINISH' | 'DRYER_NOW' | 'SELL_WET_TODAY'
 
@@ -34,6 +35,8 @@ export interface CoopResult {
 }
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+/** Public build (GitHub Pages): no server, so the engine runs in the page (localEngine.ts, checked against the Python engine). */
+export const BROWSER_ENGINE = import.meta.env.VITE_ENGINE === 'browser'
 
 /** Engine errors come back as { error: { message } }; a dead socket becomes one plain sentence. */
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -67,7 +70,9 @@ export function normalizeCoop(r: Loose<CoopResult>, asked: CropId): CoopResult {
   return { ...r, meta: meta(r.meta, asked), queue: q }
 }
 
-export const health = () => call<{ status: string }>('/api/health').then((h) => h.status === 'ok', () => false)
-export const getCrops = () => call<{ crops: Crop[] }>("/api/crops").then((r) => mergeCrops(r.crops), () => mergeCrops(null))
-export const auditBatch = (req: BatchRequest) => call<Loose<BatchResult>>('/api/triage/batch', req).then((r) => normalizeBatch(r, req.crop_id))
+export const health = () => (BROWSER_ENGINE ? Promise.resolve(true) : call<{ status: string }>('/api/health').then((h) => h.status === 'ok', () => false))
+export const getCrops = () => (BROWSER_ENGINE ? Promise.resolve(mergeCrops(null)) : call<{ crops: Crop[] }>("/api/crops").then((r) => mergeCrops(r.crops), () => mergeCrops(null)))
+export const auditBatch = (req: BatchRequest) =>
+  (BROWSER_ENGINE ? runBatch(req).then((r) => r as unknown as Loose<BatchResult>) : call<Loose<BatchResult>>('/api/triage/batch', req))
+    .then((r) => normalizeBatch(r, req.crop_id))
 export const allocate = (req: CoopRequest) => call<Loose<CoopResult>>('/api/triage/coop', req).then((r) => normalizeCoop(r, req.crop_id))
