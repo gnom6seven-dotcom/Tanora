@@ -9,9 +9,25 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <title>Tanora</title>
+    <script>
+      // A browser can hold on to an older copy of this page after a new version is published; its script and
+      // style files are gone by then, which used to leave a white screen. Fetch a fresh copy once instead.
+      addEventListener('error', function (e) {
+        var t = e.target
+        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return
+        var u = new URL(location.href)
+        if (u.searchParams.has('fresh')) return // already retried: show the message below instead of looping
+        u.searchParams.set('fresh', Date.now())
+        location.replace(u.href)
+      }, true)
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p style="font: 15px/1.5 system-ui, sans-serif; color: #575b60; text-align: center; margin-top: 30vh; padding: 0 24px">
+        Loading Tanora… If this stays here, reload the page.
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
