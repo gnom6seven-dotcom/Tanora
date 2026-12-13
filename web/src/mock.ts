@@ -7,12 +7,12 @@ import { DISCLAIMER } from './types'
 
 // Copied from data/permenaker_2018.json (Permenaker No. 5/2018 Lampiran, NAB ISBB). null = not permitted.
 const BANDS: { pct: number; label: string; max: Record<Intensity, number | null> }[] = [
-  { pct: 100, label: '75–100% band', max: { light: 31.0, moderate: 28.0, heavy: null } },
-  { pct: 75, label: '50–75% band', max: { light: 31.0, moderate: 29.0, heavy: 27.5 } },
-  { pct: 50, label: '25–50% band', max: { light: 32.0, moderate: 30.0, heavy: 29.0 } },
-  { pct: 25, label: '0–25% band', max: { light: 32.5, moderate: 31.5, heavy: 30.5 } },
+  { pct: 100, label: '75–100% band', max: { light: 31.0, moderate: 28.0, heavy: null, very_heavy: null } },
+  { pct: 75, label: '50–75% band', max: { light: 31.0, moderate: 29.0, heavy: 27.5, very_heavy: null } },
+  { pct: 50, label: '25–50% band', max: { light: 32.0, moderate: 30.0, heavy: 29.0, very_heavy: 28.0 } },
+  { pct: 25, label: '0–25% band', max: { light: 32.5, moderate: 31.5, heavy: 30.5, very_heavy: 30.0 } },
 ]
-const CAPS = { new_hire: [20, 40, 60, 80], returning: [50, 60, 80, 100] }
+const CAPS = { new_hire: [20, 40, 60, 80, 100], returning: [50, 60, 80, 100] }
 
 export function band(intensity: Intensity, wbgt: number) {
   for (const b of BANDS) {
@@ -57,7 +57,7 @@ const WEATHER: Record<PresetId, Row[]> = {
   ],
 }
 
-const WEIGHT: Record<Intensity, number> = { heavy: 3, moderate: 2, light: 1 }
+const WEIGHT: Record<Intensity, number> = { very_heavy: 4, heavy: 3, moderate: 2, light: 1 }
 const r1 = (n: number) => Math.round(n * 10) / 10
 
 function weatherFor(req: CompileRequest): HourlyWeather[] {
@@ -152,7 +152,7 @@ export function mockCompile(req: CompileRequest): CompileResponse {
   const a = req.acclimatization
   let track: CompileResponse['acclimatization_track'] = null
   if (a.enabled) {
-    const cap = CAPS[a.worker_type][Math.min(Math.max(a.day_number, 1), 4) - 1]
+    const cap = CAPS[a.worker_type][Math.min(Math.max(a.day_number, 1), CAPS[a.worker_type].length) - 1]
     const totalTaskHours = req.tasks.reduce((s, t) => s + t.hours, 0)
     let left = (cap / 100) * totalTaskHours
     const work = new Map<number, number>()

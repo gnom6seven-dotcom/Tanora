@@ -1,6 +1,6 @@
 // Mirrors SPEC.md §3 verbatim. Do not rename fields without updating SPEC.md and /engine.
 
-export type Intensity = 'light' | 'moderate' | 'heavy'
+export type Intensity = 'light' | 'moderate' | 'heavy' | 'very_heavy' // engine/schemas.py accepts very_heavy
 export type WorkerType = 'new_hire' | 'returning'
 export type PresetId = 'demo_normal' | 'demo_extreme_2025'
 
@@ -137,6 +137,7 @@ export interface CompileResponse {
   lookahead_tomorrow: Lookahead
 }
 
+export const WBGT_LABEL_ID = 'Estimasi ISBB / WBGT Luar Ruang (Open-Meteo · Liljegren 2008)'
 export const WBGT_LABEL = 'Estimated Outdoor WBGT (Liljegren 2008 from Open-Meteo)'
 export const DISCLAIMER =
   'Estimated Outdoor WBGT from Open-Meteo weather data (Liljegren 2008) — not a KAN-calibrated K3 measurement (Permenaker No. 5/2018 Pasal 62 ayat (1)).'
