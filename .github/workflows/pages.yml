@@ -32,7 +32,8 @@ jobs:
       - run: python web/scripts/parity_cases.py cases.json
       - run: node scripts/parity.mjs ../cases.json
         working-directory: web
-      - run: npm run build -- --base=/Tanori/
+      # Served from /<repository name>/, read at build time so a rename cannot break the page.
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
         working-directory: web
         env:
           VITE_ENGINE: browser

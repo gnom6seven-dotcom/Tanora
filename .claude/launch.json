@@ -21,7 +21,7 @@
         "run",
         "preview",
         "--",
-        "--base=/Tanori/",
+        "--base=/Tanora/",
         "--port",
         "4173",
         "--strictPort"
